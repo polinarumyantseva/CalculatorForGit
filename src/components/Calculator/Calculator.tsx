@@ -21,6 +21,10 @@ export const Calculator = () => {
 		}
 	};
 
+	const onAddNumber = (newNumber: string | number) => {
+		setCurrentNumber(`${currentNumber}${newNumber}`);
+	};
+
 	const onChange = (newNumber: string | number) => {
 		setCurrentNumber(`${currentNumber}${newNumber}`);
 	};
@@ -53,7 +57,7 @@ export const Calculator = () => {
 						<Row gutter={[8, 8]}>
 							{numberActions.map((n) => (
 								<Col span={7} key={n}>
-									<Button onClick={() => onChange(n)} shape={'circle'} size={'large'}>
+									<Button onClick={() => onAddNumber(n)} shape={'circle'} size={'large'}>
 										{n}
 									</Button>
 								</Col>
